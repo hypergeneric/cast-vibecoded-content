@@ -1,23 +1,23 @@
-# Vibecast by Compiled Rogue
+# Cast Vibecoded Content
 
 Cast Vibecoded Content into WordPress.
 
-Version 1.0.1 · WordPress 6.4+ · PHP 7.4+ · GPL-2.0-or-later
+Version 1.0.2 · WordPress 6.4+ · PHP 7.4+ · GPL-2.0-or-later
 
 **Vibe-code clean, static HTML. Make it part of your WordPress site.**
 
-Describe a section to your AI tool, refine it together, and bring the finished HTML into Vibecast. Preview it, publish it once, and reuse it across posts and pages. Update the saved section and every placement follows.
+Describe a section to your AI tool, refine it together, and bring the finished HTML into Cast Vibecoded Content. Preview it, publish it once, and reuse it across posts and pages. Update the saved section and every placement follows.
 
-Vibecast's bundled agent skill gives your AI a shared format: clean HTML, inline styling, and four responsive heights. Each section keeps its own presentation, independent of your theme's styling. Use it for explainers, comparison tables, information panels, checklists, and reusable callouts.
+The plugin's bundled agent skill gives your AI a shared format: clean HTML, inline styling, and four responsive heights. Each section keeps its own presentation, independent of your theme's styling. Use it for explainers, comparison tables, information panels, checklists, and reusable callouts.
 
 ## Get started
 
-1. Open **Vibecasts → Agent skill** and copy the instructions or download `SKILL.md` for your AI tool.
+1. Open **Vibecode Casts → Agent skill** and copy the instructions or download `SKILL.md` for your AI tool.
 2. Describe what you want. Ask for the HTML artifact and its four height values.
-3. Add a Vibecast, paste the HTML, enter the heights, and save a draft to preview it.
-4. Publish, then select it by name in the **Vibecast block**, or use `[cast-vibecoded-content id="123"]`.
+3. Add a Cast, paste the HTML, enter the heights, and save a draft to preview it.
+4. Publish, then select it by name in the **Cast Vibecoded Content block**, or use `[cast-vibecoded-content id="123"]`.
 
-For a ready-made introduction, choose **Create My First Vibecast** on the Agent skill screen. The example explains Vibecast while demonstrating it. It starts as a draft; opening it again preserves your edits.
+For a ready-made introduction, choose **Create My First Cast** on the Agent skill screen. The example explains the plugin while demonstrating it. It starts as a draft; opening it again preserves your edits.
 
 ## Responsive sections
 
@@ -45,6 +45,10 @@ No AI account is connected to WordPress. Use the authoring skill with your prefe
 Shortcodes also support slugs: `[cast-vibecoded-content slug="my-panel"]`. An explicit `height` attribute provides a fixed height when needed. Existing fixed-height blocks can switch to the saved responsive heights.
 
 ## Changelog
+
+### 1.0.2
+
+Renamed the plugin to Cast Vibecoded Content throughout its interface, documentation, and bundled example.
 
 ### 1.0.1
 

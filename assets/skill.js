@@ -1,7 +1,7 @@
 (() => {
-    const button = document.getElementById('vibecast-copy-skill');
-    const text = document.getElementById('vibecast-skill');
-    const status = document.getElementById('vibecast-copy-status');
+    const button = document.getElementById('vibecode-cast-copy-skill');
+    const text = document.getElementById('vibecode-cast-skill');
+    const status = document.getElementById('vibecode-cast-copy-status');
     if (!button || !text || !status) return;
     button.addEventListener('click', async () => {
         try {
