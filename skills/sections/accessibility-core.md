@@ -1,0 +1,1 @@
+Use semantic headings appropriate to an embedded section, meaningful image alternatives, labeled controls, keyboard access and visible focus. Keep text legible at larger sizes. Respect reduced motion for decorative animation; do not communicate meaning through color alone. Do not duplicate the surrounding page navigation, hero or footer unless requested.

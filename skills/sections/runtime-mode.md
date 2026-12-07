@@ -1,0 +1,1 @@
+The embedded document does not execute scripts. Saved breakpoint heights control its height throughout its lifetime. Oversized content is clipped; fit the content at every supported width without internal scrolling.

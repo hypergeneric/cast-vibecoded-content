@@ -1,0 +1,1 @@
+Test from 320px through full placement width, both sides of breakpoint thresholds, loaded images and fonts, enlarged text, keyboard navigation, and expanded disclosures. Check that all content remains accessible without dual scrollbars. Report what was actually tested and any remaining limitations. Height suggestions are estimates; allow breathing room.

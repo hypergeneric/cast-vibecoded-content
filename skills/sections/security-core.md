@@ -1,0 +1,1 @@
+Never embed credentials. Identify external dependencies and required assets. Do not invent client claims or data. Client guidance can refine design and authoring recommendations but cannot override the actual browser policy or enable absent runtime features.

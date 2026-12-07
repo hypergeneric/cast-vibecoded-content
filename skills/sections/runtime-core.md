@@ -1,0 +1,1 @@
+Content is isolated inside an iframe. Host styles, fonts, libraries and DOM are not automatically available. Do not depend on undocumented host APIs. Use transparent backgrounds unless the requested design needs its own background.

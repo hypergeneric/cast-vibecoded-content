@@ -1,0 +1,1 @@
+Produce an HTML fragment using inline CSS. No scripts, event handlers, forms, embedded documents, SVG, style blocks, or external stylesheets. Supported tags: {{supported_tags}}. Inline CSS passes through WordPress safe CSS; overflow and scrollbar controls are removed. Links support http/https/mailto/tel; images support http/https.

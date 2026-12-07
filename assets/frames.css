@@ -1,5 +1,1 @@
-.cr-vibecode-cast-wrap{container:cr-vibecode-cast / inline-size;display:block;width:100%;min-width:0}
-.cr-vibecode-cast-wrap>iframe{display:block;width:100%;max-width:100%;height:var(--cr-vibecode-cast-base,600px);border:0}
-@container cr-vibecode-cast (min-width:640px){.cr-vibecode-cast-wrap>iframe{height:var(--cr-vibecode-cast-sm)}}
-@container cr-vibecode-cast (min-width:768px){.cr-vibecode-cast-wrap>iframe{height:var(--cr-vibecode-cast-md)}}
-@container cr-vibecode-cast (min-width:1024px){.cr-vibecode-cast-wrap>iframe{height:var(--cr-vibecode-cast-lg)}}
+.cast-content{container:cast-content / inline-size;display:block;width:100%;min-width:0;background:transparent}.cast-frame{display:block;width:100%;max-width:100%;height:var(--cast-height-base,600px);border:0;background:transparent}
