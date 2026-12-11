@@ -22,7 +22,7 @@ final class Plugin {
 			'add' => __('Add Cast', 'cast-vibecoded-content'),
 			'settings' => __('Cast settings', 'cast-vibecoded-content'),
 			'preview' => __('Cast preview', 'cast-vibecoded-content'),
-			'block' => __('Cast Vibecoded Content', 'cast-vibecoded-content'),
+			'block' => __('Vibecode Cast', 'cast-vibecoded-content'),
 			'description' => __(
 				'Casts are reusable content and interactive experiences you can place throughout your website.',
 				'cast-vibecoded-content'
@@ -171,20 +171,8 @@ final class Plugin {
 			true
 		);
 		wp_set_script_translations('cast-editor-block', 'cast-vibecoded-content');
-		register_block_type('cr-vibecode-cast/cast', [
-			'api_version' => 3,
-			'editor_script' => 'cast-editor-block',
-			'attributes' => [
-				'id' => [
-					'type' => 'integer',
-					'default' => 0
-				],
-				'reference' => ['type' => 'string', 'default' => ''],
-				'height' => [
-					'type' => 'integer',
-					'default' => 0
-				]
-			],
+		register_block_type(dirname(CAST_CONTENT_FILE), [
+			'title' => self::ui_label('block'),
 			'render_callback' => static function ($attrs) {
 				return Renderer::reference(
 					$attrs['reference'] ?? '' ?: $attrs['id'] ?? 0,

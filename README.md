@@ -1,6 +1,6 @@
-# Cast Vibecoded Content
+# Vibecode Cast
 
-Version 1.1.0. Turn AI-generated HTML into reusable WordPress content. Save it once, preview it at different sizes, and place it with a block or shortcode.
+Version 1.1.1. Turn AI-generated HTML into reusable WordPress content. Save it once, preview it at different sizes, and place it with a block or shortcode.
 
 The plugin works independently with sanitized HTML and safe inline CSS. No AI subscription, external service, companion plugin, or custom theme is required. Authored JavaScript, forms, embedded frames and stylesheet blocks are not supported.
 
@@ -10,7 +10,7 @@ The plugin works independently with sanitized HTML and safe inline CSS. No AI su
 2. Ask it for an HTML section with inline CSS, using those instructions.
 3. Choose **Add Cast**, give it a title, and paste or import the HTML under **HTML Content**.
 4. Save the Cast, inspect the desktop/tablet/mobile previews, and set heights under **Breakpoints**.
-5. Add the **Cast Vibecoded Content** block to a page, or copy the shortcode from **Placement**.
+5. Add the **Vibecode Cast** block to a page, or copy the shortcode from **Placement**.
 
 Saving source changes updates every placement. Preview shows saved content. Check expanded disclosures and narrow containers: undersized heights clip content. Native revisions provide undo history.
 

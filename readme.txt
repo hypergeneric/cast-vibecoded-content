@@ -4,7 +4,7 @@ Tags: html, reusable content, shortcode, gutenberg, ai
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,7 +70,7 @@ The plugin does not connect to an AI service or send telemetry. You choose how t
 2. Start with existing HTML, write your own, or optionally copy the Agent Skill from Vibecode Casts > Agent skill into your preferred AI tool.
 3. Choose Add Cast. Enter a title and paste or import supported HTML under HTML Content.
 4. Click Save Cast. Inspect Preview at different widths and adjust Breakpoints as needed.
-5. Add the Cast Vibecoded Content Gutenberg block to a page, or use the shortcode shown under Placement, such as [cast-vibecoded-content id="123"]. Publish or update the page using your normal WordPress workflow.
+5. Add the Vibecode Cast Gutenberg block to a page, or use the shortcode shown under Placement, such as [cast-vibecoded-content id="123"]. Publish or update the page using your normal WordPress workflow.
 
 == Frequently Asked Questions ==
 
@@ -111,6 +111,9 @@ The plugin retains saved Casts and revisions when deactivated or uninstalled. It
 3. Choose who can create and edit Casts, and who can place them, using role-based permissions.
 
 == Changelog ==
+
+= 1.1.1 =
+* Use Vibecode Cast for the plugin and block display names in WordPress and on WordPress.org. Existing block placements retain their identifiers.
 
 = 1.1.0 =
 * Register read-only theme Cast collections and place or duplicate their entries.

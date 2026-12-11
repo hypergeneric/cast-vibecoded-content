@@ -7,7 +7,7 @@
 		apiVersion: 3,
 		title:
 			window.vibecodeCastLibrary?.blockTitle ||
-			__('Cast Vibecoded Content', 'cast-vibecoded-content'),
+			__('Vibecode Cast', 'cast-vibecoded-content'),
 		description: __('Place a reusable experience from your Cast library.', 'cast-vibecoded-content'),
 		icon: 'editor-code',
 		category: 'widgets',

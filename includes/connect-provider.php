@@ -261,7 +261,7 @@ final class ConnectProvider {
 // Filter registration is safe regardless of plugin loading order or Connect's presence.
 add_filter('rogue_connect_providers', static function (array $providers): array {
 	$providers['vibecast'] = [
-		'title' => 'VibeCast',
+		'title' => Plugin::ui_label('block'),
 		'version' => CAST_CONTENT_VERSION,
 		'instructionsTool' => 'get_authoring_instructions',
 		'capabilities' => ['castAuthoring' => true, 'interactiveCasts' => class_exists(Security::class)],

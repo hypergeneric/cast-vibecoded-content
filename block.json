@@ -1,0 +1,16 @@
+{
+	"apiVersion": 3,
+	"name": "cr-vibecode-cast/cast",
+	"title": "Vibecode Cast",
+	"description": "Place a reusable experience from your Cast library.",
+	"category": "widgets",
+	"icon": "editor-code",
+	"textdomain": "cast-vibecoded-content",
+	"editorScript": "cast-editor-block",
+	"attributes": {
+		"id": { "type": "integer", "default": 0 },
+		"reference": { "type": "string", "default": "" },
+		"height": { "type": "integer", "default": 0 }
+	},
+	"supports": { "html": false }
+}

@@ -96,7 +96,11 @@ final class Skills {
 			'publishing' => [
 				'title' => 'Reusable asset workflow',
 				'blocks' => [
-					'core' => self::sectionText('publishing-core')
+					'core' => str_replace(
+						'{{block_title}}',
+						Plugin::ui_label('block'),
+						self::sectionText('publishing-core')
+					)
 				]
 			]
 		];
