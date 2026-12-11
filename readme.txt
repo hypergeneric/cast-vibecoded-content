@@ -1,4 +1,4 @@
-=== Cast Vibecoded Content ===
+=== Vibecode Cast ===
 Contributors: michaelsablone
 Tags: html, reusable content, shortcode, gutenberg, ai
 Requires at least: 6.4
@@ -20,15 +20,15 @@ Create custom layouts, feature grids, comparisons, announcements, FAQs, and more
 
 **Create it. Cast it. Publish it. Done.**
 
-Cast Vibecoded Content—VibeCast for short—opens up more creative possibilities for your existing website. No new page builder, theme replacement, or AI subscription required by the plugin.
+Vibecode Cast opens up more creative possibilities for your existing website. No new page builder, theme replacement, or AI subscription required by the plugin.
 
 = Create with any AI tool =
 
-Use the tool you already know, try something new, or write the HTML yourself. There is no vendor lock-in or integrated AI account to configure. The optional Agent Skill gives your AI tool installation-specific instructions for generating compatible HTML. VibeCast handles the WordPress side; it does not generate content itself.
+Use the tool you already know, try something new, or write the HTML yourself. There is no vendor lock-in or integrated AI account to configure. The optional Agent Skill gives your AI tool installation-specific instructions for generating compatible HTML. Vibecode Cast handles the WordPress side; it does not generate content itself.
 
 = Keep your existing website =
 
-WordPress already runs your website. VibeCast lets you do more with it. Add custom content to your existing pages without changing your theme, adopting another page builder, or migrating to a new platform. The plugin works independently, with no companion plugin or special theme required.
+WordPress already runs your website. Vibecode Cast lets you do more with it. Add custom content to your existing pages without changing your theme, adopting another page builder, or migrating to a new platform. The plugin works independently, with no companion plugin or special theme required.
 
 = Build once, use anywhere =
 
@@ -66,7 +66,7 @@ The plugin does not connect to an AI service or send telemetry. You choose how t
 
 == Installation ==
 
-1. Install Cast Vibecoded Content through Plugins > Add New, or upload the plugin ZIP, then activate it.
+1. Install Vibecode Cast through Plugins > Add New, or upload the plugin ZIP, then activate it.
 2. Start with existing HTML, write your own, or optionally copy the Agent Skill from Vibecode Casts > Agent skill into your preferred AI tool.
 3. Choose Add Cast. Enter a title and paste or import supported HTML under HTML Content.
 4. Click Save Cast. Inspect Preview at different widths and adjust Breakpoints as needed.
@@ -74,7 +74,7 @@ The plugin does not connect to an AI service or send telemetry. You choose how t
 
 == Frequently Asked Questions ==
 
-= Does VibeCast generate content for me? =
+= Does Vibecode Cast generate content for me? =
 No. Use your preferred AI tool, existing HTML, or your own code. The optional Agent Skill helps AI tools produce HTML compatible with this installation. The plugin requires no AI account or subscription; your chosen AI tool may have its own pricing.
 
 = Do I need a particular theme or page builder? =
