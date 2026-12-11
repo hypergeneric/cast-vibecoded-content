@@ -1,10 +1,59 @@
-.cast-preview-scroll{overflow:auto;background:repeating-conic-gradient(#f0f0f1 0% 25%,#fff 0% 50%) 0/20px 20px;padding:16px;max-height:75vh}#cast-preview{max-width:none;min-width:0;margin:auto}
-.cast-preview-ui [hidden]{display:none!important}
+.cast-preview-scroll {
+	overflow: auto;
+	background: repeating-conic-gradient(#f0f0f1 0% 25%, #fff 0% 50%) 0/20px 20px;
+	padding: 16px;
+	max-height: 75vh;
+}
+#cast-preview {
+	max-width: none;
+	min-width: 0;
+	margin: auto;
+}
+.cast-preview-ui [hidden] {
+	display: none !important;
+}
 
-.cast-preview-ui > .cast-toolbar{margin:0 0 16px}
-.cast-preview-devices{display:inline-flex;gap:2px;padding:3px;border:1px solid #dcdcde;border-radius:7px;background:#f6f7f7}
-.cast-preview-devices .cast-device-button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:34px;padding:0;border:0;border-radius:4px;background:transparent;color:#646970;cursor:pointer;box-shadow:none}
-.cast-preview-devices .cast-device-button:hover{background:#e9eaeb;color:#1d2327}
-.cast-preview-devices .cast-device-button[aria-pressed=true]{background:#fff;color:#2271b1;box-shadow:0 1px 3px #0002}
-.cast-preview-devices .cast-device-button:focus-visible{outline:2px solid #2271b1;outline-offset:1px}
-.cast-preview-devices .dashicons{width:20px;height:20px;font-size:20px;line-height:1}
+.cast-preview-ui > .cast-toolbar {
+	margin: 0 0 16px;
+}
+.cast-preview-devices {
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border: 1px solid #dcdcde;
+	border-radius: 7px;
+	background: #f6f7f7;
+}
+.cast-preview-devices .cast-device-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: #646970;
+	cursor: pointer;
+	box-shadow: none;
+}
+.cast-preview-devices .cast-device-button:hover {
+	background: #e9eaeb;
+	color: #1d2327;
+}
+.cast-preview-devices .cast-device-button[aria-pressed='true'] {
+	background: #fff;
+	color: #2271b1;
+	box-shadow: 0 1px 3px #0002;
+}
+.cast-preview-devices .cast-device-button:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+.cast-preview-devices .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	line-height: 1;
+}

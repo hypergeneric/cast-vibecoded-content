@@ -2,9 +2,9 @@
 Contributors: michaelsablone
 Tags: html, reusable content, shortcode, gutenberg, ai
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,11 @@ The plugin retains saved Casts and revisions when deactivated or uninstalled. It
 3. Choose who can create and edit Casts, and who can place them, using role-based permissions.
 
 == Changelog ==
+
+= 1.1.0 =
+* Register read-only theme Cast collections and place or duplicate their entries.
+* Configure source authoring separately from placement.
+* Isolate the embedding URL when a compatible extension renders an executable preview.
 
 = 1.0.3 =
 * Initial public release.

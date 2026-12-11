@@ -1,1 +1,15 @@
-.cast-content{container:cast-content / inline-size;display:block;width:100%;min-width:0;background:transparent}.cast-frame{display:block;width:100%;max-width:100%;height:var(--cast-height-base,600px);border:0;background:transparent}
+.cast-content {
+	container: cast-content / inline-size;
+	display: block;
+	width: 100%;
+	min-width: 0;
+	background: transparent;
+}
+.cast-frame {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: var(--cast-height-base, 600px);
+	border: 0;
+	background: transparent;
+}

@@ -1,6 +1,6 @@
 # Cast Vibecoded Content
 
-Version 1.0.3. Turn AI-generated HTML into reusable WordPress content. Save it once, preview it at different sizes, and place it with a block or shortcode.
+Version 1.1.0. Turn AI-generated HTML into reusable WordPress content. Save it once, preview it at different sizes, and place it with a block or shortcode.
 
 The plugin works independently with sanitized HTML and safe inline CSS. No AI subscription, external service, companion plugin, or custom theme is required. Authored JavaScript, forms, embedded frames and stylesheet blocks are not supported.
 

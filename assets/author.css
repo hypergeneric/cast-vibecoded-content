@@ -1,6 +1,142 @@
-#cast-workspace .inside{margin:0;padding:0}.cast-heading,.cast-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.cast-heading{justify-content:space-between;padding:16px 20px;background:#f6f7f7}.cast-badge{font-weight:600}.cast-tabs{display:flex;border-bottom:1px solid #c3c4c7;overflow-x:auto}.cast-tabs button{padding:16px 20px;border:0;background:none;cursor:pointer;white-space:nowrap;color:#50575e;border-bottom:3px solid transparent}.cast-tabs button[aria-selected=true]{border-bottom-color:#2271b1;color:#1d2327;font-weight:600}.cast-tabs button:focus-visible{outline:2px solid #2271b1;outline-offset:-4px}.cast-panel{padding:20px}.cast-panel[hidden]{display:none}#cast-source{min-height:50vh;resize:vertical;font:14px/1.65 monospace;padding:16px;tab-size:2}.cast-field-label{display:block;margin-top:24px;font-weight:600;margin-bottom:8px}.cast-height-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #dcdcde}.cast-height-row label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cast-height-row input{width:100px}.cast-height-row small{color:#646970}.cast-toolbar{margin:16px 0}.cast-feature{padding:16px 0;border-bottom:1px solid #dcdcde}.cast-feature label{font-weight:600;margin-right:16px}.cast-panel .CodeMirror{height:60vh;min-height:360px;border:1px solid #8c8f94}.cast-dirty{color:#996800;font-weight:600}
-.cast-panel [hidden]{display:none!important}
+#cast-workspace .inside {
+	margin: 0;
+	padding: 0;
+}
+.cast-heading,
+.cast-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+.cast-heading {
+	justify-content: space-between;
+	padding: 16px 20px;
+	background: #f6f7f7;
+}
+.cast-badge {
+	font-weight: 600;
+}
+.cast-tabs {
+	display: flex;
+	border-bottom: 1px solid #c3c4c7;
+	overflow-x: auto;
+}
+.cast-tabs button {
+	padding: 16px 20px;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	white-space: nowrap;
+	color: #50575e;
+	border-bottom: 3px solid transparent;
+}
+.cast-tabs button[aria-selected='true'] {
+	border-bottom-color: #2271b1;
+	color: #1d2327;
+	font-weight: 600;
+}
+.cast-tabs button:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: -4px;
+}
+.cast-panel {
+	padding: 20px;
+}
+.cast-panel[hidden] {
+	display: none;
+}
+#cast-source {
+	min-height: 50vh;
+	resize: vertical;
+	font: 14px/1.65 monospace;
+	padding: 16px;
+	tab-size: 2;
+}
+.cast-field-label {
+	display: block;
+	margin-top: 24px;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+.cast-height-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 14px 0;
+	border-bottom: 1px solid #dcdcde;
+}
+.cast-height-row label {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+.cast-height-row input {
+	width: 100px;
+}
+.cast-height-row small {
+	color: #646970;
+}
+.cast-toolbar {
+	margin: 16px 0;
+}
+.cast-feature {
+	padding: 16px 0;
+	border-bottom: 1px solid #dcdcde;
+}
+.cast-feature label {
+	font-weight: 600;
+	margin-right: 16px;
+}
+.cast-panel .CodeMirror {
+	height: 60vh;
+	min-height: 360px;
+	border: 1px solid #8c8f94;
+}
+.cast-dirty {
+	color: #996800;
+	font-weight: 600;
+}
+.cast-panel [hidden] {
+	display: none !important;
+}
 
-#cast-features .cast-feature{margin-bottom:16px}#cast-features .cast-feature label{display:block;font-weight:600;margin-bottom:6px}#cast-features .cast-feature select{width:100%;max-width:100%}#cast-features .cast-feature p{font-size:12px;color:#646970}
+#cast-features .cast-feature {
+	margin-bottom: 16px;
+}
+#cast-features .cast-feature label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+#cast-features .cast-feature select {
+	width: 100%;
+	max-width: 100%;
+}
+#cast-features .cast-feature p {
+	font-size: 12px;
+	color: #646970;
+}
 
-#cast-placement .cast-shortcode{box-sizing:border-box;width:100%;min-height:36px;margin:0;padding:6px 8px;border:1px solid #8c8f94;border-radius:4px;background:#f6f7f7;color:#1d2327;font:12px/1.5 Consolas,Monaco,monospace}#cast-placement .cast-shortcode:focus{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1;outline:none}
+#cast-placement .cast-shortcode {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 36px;
+	margin: 0;
+	padding: 6px 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #f6f7f7;
+	color: #1d2327;
+	font:
+		12px/1.5 Consolas,
+		Monaco,
+		monospace;
+}
+#cast-placement .cast-shortcode:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
