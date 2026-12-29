@@ -40,7 +40,7 @@ final class Storage {
 			);
 		}
 		$savedMode = Modes::name($id);
-		$modeName = $requested_mode ?? Modes::editing_name($id);
+		$modeName = $requested_mode ?? $savedMode;
 		$mode = Modes::get($modeName);
 		// Fail closed: preserve all fields of unavailable or unauthorized modes.
 		if (!$mode || !$mode->can_edit($id)) {

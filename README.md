@@ -1,6 +1,6 @@
 # Vibecode Cast
 
-Version 1.1.1. Turn AI-generated HTML into reusable WordPress content. Save it once, preview it at different sizes, and place it with a block or shortcode.
+Version 1.2.1. Turn AI-generated HTML into reusable WordPress content. Save it once, preview it at different sizes, and place it with a block or shortcode.
 
 The plugin works independently with sanitized HTML and safe inline CSS. No AI subscription, external service, companion plugin, or custom theme is required. Authored JavaScript, forms, embedded frames and stylesheet blocks are not supported.
 
@@ -195,3 +195,11 @@ these fields and allows authorized placement previews without inventing a post.
 The `cast_vibecoded_content_frame_actions` filter receives an additional fourth
 argument, the resolved mode name; existing three-argument callbacks remain valid.
 No `Mode` interface method signatures or stored CMS metadata changed.
+
+## Changes in 1.2.1
+
+Normal saves use the authorized editor mode. Explicit imports use the approved package mode. MCP updates without a mode retain the saved mode.
+
+## Changes in 1.2.0
+
+Reports shared-source changes and tool activity to compatible MCP transports. Base API remains 2.

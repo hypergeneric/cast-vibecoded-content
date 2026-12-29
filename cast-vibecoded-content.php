@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Vibecode Cast
  * Description: Save, preview, and reuse AI-generated HTML with a block or shortcode.
- * Version: 1.1.1
+ * Version: 1.2.1
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Compiled Rogue
@@ -14,7 +14,7 @@ namespace CompiledRogue\VibecodeCast;
 
 defined('ABSPATH') || exit();
 define('CAST_CONTENT_FILE', __FILE__);
-define('CAST_CONTENT_VERSION', '1.1.1');
+define('CAST_CONTENT_VERSION', '1.2.1');
 foreach (
 	[
 		'mode',

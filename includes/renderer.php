@@ -137,7 +137,7 @@ final class Renderer {
 			isset($_GET['_ppp']) ||
 			isset($_GET['preview_nonce']);
 		$frameSource =
-			'extended' === $mode_name && $previewDocument
+			'extended' === $mode_name && $previewDocument && apply_filters('cast_vibecoded_content_isolate_preview_url', true)
 				? 'src="data:text/html;charset=utf-8;base64,' . base64_encode($document) . '"'
 				: 'srcdoc="' .
 					htmlspecialchars($document, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', true) .

@@ -179,6 +179,9 @@ final class Authoring {
 				'The artifact mode does not match this installation’s authoring mode.'
 			);
 		}
+		if (!Modes::get($mode)->can_edit($id)) {
+			return new \WP_Error('cast_permission', 'This account cannot author the requested mode on this site. For Extended, check the site execution acknowledgment and execution permission.');
+		}
 		foreach (['title', 'source'] as $key) {
 			if (
 				array_key_exists($key, $input) &&
@@ -235,6 +238,9 @@ final class Authoring {
 	/** Advisory checks; missing integrations never grant capabilities or install code. */
 	public static function warnings(array $input, string $mode): array {
 		$warnings = [];
+		if (isset($input['source']) && Modes::get($mode)->sanitize($input['source']) !== $input['source']) {
+			$warnings[] = 'Sanitization changed the submitted source. Read the saved Cast before placing it.';
+		}
 		$features = Features::all($mode);
 		foreach ($input['features'] ?? [] as $key => $value) {
 			if (!isset($features[$key])) {
@@ -259,6 +265,9 @@ final class Authoring {
 			return new \WP_Error('cast_permission', 'Cast authoring permission required.');
 		}
 		$mode = is_string($input['mode'] ?? null) ? $input['mode'] : Modes::editing_name(0);
+		if (!isset($input['mode']) && !Modes::get($mode)->can_edit(0)) {
+			$mode = 'static';
+		}
 		$valid = self::validate($input, $mode);
 		if (is_wp_error($valid)) {
 			return $valid;
@@ -319,7 +328,7 @@ final class Authoring {
 		if (!in_array($current['status'], ['draft', 'pending', 'publish', 'private', 'future'], true)) {
 			return new \WP_Error('cast_status', 'Restore this Cast from trash before updating it.');
 		}
-		$mode = is_string($input['mode'] ?? null) ? $input['mode'] : Modes::editing_name($id);
+		$mode = is_string($input['mode'] ?? null) ? $input['mode'] : Modes::name($id);
 		$valid = self::validate($input, $mode, $id);
 		if (is_wp_error($valid)) {
 			return $valid;

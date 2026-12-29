@@ -513,7 +513,7 @@ final class Editor {
 				'heights' => $input['cast_heights'] ?? null,
 				'features' => $input['cast_features'] ?? []
 			],
-			$import['mode'] ?? null
+			$import['mode'] ?? Modes::editing_name($id)
 		);
 		if (!is_wp_error($result) && $import) {
 			update_post_meta($id, '_vibecode_cast_uuid', $import['uuid']);

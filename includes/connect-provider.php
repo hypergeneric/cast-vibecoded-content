@@ -149,6 +149,8 @@ final class ConnectProvider {
 				'policy' => $d[0],
 				'scope' => $d[1],
 				'name' => $name,
+				'activityRead' => self::activityReads($name),
+				'activityEvidence' => [self::class, 'activityEvidence'],
 				'description' => $d[2],
 				'inputSchema' => [
 					'type' => 'object',
@@ -164,6 +166,110 @@ final class ConnectProvider {
 			];
 		}
 		return $out;
+	}
+
+	// The export path may initialize identity on an older Editable Cast.
+	private static function activityReads(string $name) {
+		if ('export_cast' === $name) {
+			return static function (array $args): bool {
+				$id = $args['id'] ?? null;
+				return Repository::is_reference($id) ||
+					(rest_is_integer($id) && (int) $id > 0 &&
+						'' !== (string) get_post_meta((int) $id, '_vibecode_cast_uuid', true));
+			};
+		}
+		return in_array($name, [
+			'get_site_profile', 'get_authoring_instructions', 'list_casts', 'get_cast',
+			'get_cast_preview', 'get_cast_placement'
+		], true);
+	}
+
+	private static function snapshot(int $id): array {
+		$post = get_post($id);
+		if (!$post || Plugin::TYPE !== $post->post_type || !Permissions::edit($id)) {
+			return [];
+		}
+		$revisions = wp_get_post_revisions($id, [
+			'fields' => 'ids', 'posts_per_page' => 1, 'orderby' => 'ID', 'check_enabled' => false
+		]);
+		return [
+			'state' => array_filter([
+				'mode' => Modes::name($id),
+				'status' => $post->post_status,
+				'fingerprint' => Authoring::change_identifier($id),
+				'revision' => (int) reset($revisions)
+			]),
+			'compare' => [
+				'title' => hash('sha256', $post->post_title),
+				'source' => hash('sha256', Storage::editable_source($id)),
+				'heights' => get_post_meta($id, '_vibecode_cast_heights', true),
+				'features' => get_post_meta($id, '_vibecode_cast_feature_settings', true)
+			]
+		];
+	}
+
+	public static function activityEvidence(string $name, array $args): callable {
+		$id = $args['id'] ?? null;
+		// WordPress also validates integer-valued strings as numeric object IDs.
+		if (rest_is_integer($id)) {
+			$id = (int) $id;
+		}
+		$shared = in_array($name, ['update_cast', 'delete_cast'], true);
+		$before = $shared && is_int($id) ? self::snapshot($id) : [];
+		$missing = 'export_cast' === $name && is_int($id) &&
+			'' === (string) get_post_meta($id, '_vibecode_cast_uuid', true);
+		return static function ($result) use ($id, $name, $before, $missing) {
+			$failed = is_wp_error($result);
+			$data = $failed ? (array) $result->get_error_data() : $result;
+			$resource = $data['id'] ?? ($failed ? null : $id);
+			$details = [];
+			$partial = false;
+			if ($failed) {
+				if (is_int($id)) {
+					$details['requestedId'] = $id;
+				}
+				if ($resource) {
+					$details['unverified'] = true;
+				}
+			}
+			if ('list_casts' === $name && !$failed) {
+				$details['count'] = count($data['items']);
+			}
+			if ($missing && !$failed) {
+				$details['uuidInitialized'] = '' !== (string) get_post_meta($id, '_vibecode_cast_uuid', true);
+			}
+			if ('duplicate_cast' === $name && !$failed) {
+				$details['sourceId'] = $id;
+				$details['related'] = [$id];
+			}
+			if ($before) {
+				$after = self::snapshot($id);
+				if (!$failed || ($after && $after !== $before)) {
+					$resource = $id;
+					$details['before'] = $before['state'];
+					$details['sharedPlacementsMayChange'] = true;
+					$partial = $failed;
+					if ($after) {
+						$details['after'] = $after['state'];
+						$details['changed'] = [];
+						foreach ($before['compare'] as $field => $value) {
+							if ($value !== $after['compare'][$field]) {
+								$details['changed'][] = $field;
+							}
+						}
+					} else {
+						$details['evidenceUnavailable'] = true;
+					}
+					if ('delete_cast' === $name && 'trash' !== ($after['state']['status'] ?? null)) {
+						$partial = true;
+					}
+				}
+			} elseif (!$failed && in_array($name, ['create_cast', 'duplicate_cast'], true)) {
+				$details['created'] = true;
+				$details['after'] = self::snapshot($resource)['state'] ?? [];
+			}
+			return compact('resource', 'details', 'partial');
+		};
 	}
 
 	public static function permitted(array $tool, array $auth): bool {
@@ -191,12 +297,16 @@ final class ConnectProvider {
 		if (is_wp_error($valid)) {
 			return $valid;
 		}
-		if ('get_authoring_instructions' === $name) {
-			return ['instructions' => Skills::text(Modes::editing_name(0))];
-		}
-		if ('get_site_profile' === $name) {
+		if (in_array($name, ['get_authoring_instructions', 'get_site_profile'], true)) {
+			$canCreate = self::permitted(self::definitions()['create_cast'], $auth);
+			$allowed = array_keys(array_filter(Modes::all(), static fn($mode) => $canCreate && $mode->can_edit(0)));
+			$preferred = Modes::editing_name(0);
+			$guideMode = in_array($preferred, $allowed, true) ? $preferred : 'static';
+			if ('get_authoring_instructions' === $name) {
+				return ['modes' => $allowed, 'instructions' => Skills::text($guideMode)];
+			}
 			$features = [];
-			foreach (Features::all(Modes::editing_name(0)) as $key => $f) {
+			foreach (Features::all($guideMode) as $key => $f) {
 				$features[$key] = array_intersect_key(
 					$f,
 					array_flip(['label', 'options', 'default', 'persist', 'description', 'instructions'])
@@ -205,10 +315,15 @@ final class ConnectProvider {
 			return [
 				'name' => get_bloginfo('name'),
 				'url' => home_url(),
-				'modes' => array_keys(Modes::all()),
+				'installedModes' => array_keys(Modes::all()),
+				'modes' => $allowed,
+				'extendedAuthoring' => [
+					'available' => in_array('extended', $allowed, true),
+					'requirements' => 'Install the Extended plugin, acknowledge execution in its site settings, and authorize Cast creation for the connection and WordPress user. The execution-permission filter also applies.'
+				],
 				'breakpoints' => Breakpoints::get(),
 				'features' => (object) $features,
-				'instructions' => Skills::text(Modes::editing_name(0)),
+				'instructions' => Skills::text($guideMode),
 				'sandbox' => class_exists(Security::class) ? Security::sandbox() : '',
 				'csp' => class_exists(Security::class) ? Security::policy() : '',
 				'sourceLimitBytes' => Authoring::MAX_SOURCE_BYTES

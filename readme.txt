@@ -4,7 +4,7 @@ Tags: html, reusable content, shortcode, gutenberg, ai
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,12 @@ The plugin retains saved Casts and revisions when deactivated or uninstalled. It
 3. Choose who can create and edit Casts, and who can place them, using role-based permissions.
 
 == Changelog ==
+
+= 1.2.1 =
+* Preserve the active editor mode on save and the stored mode on MCP updates without an explicit mode.
+
+= 1.2.0 =
+* Reports shared-source changes and tool activity to compatible MCP transports. Base API remains 2.
 
 = 1.1.1 =
 * Use Vibecode Cast for the plugin and block display names in WordPress and on WordPress.org. Existing block placements retain their identifiers.
